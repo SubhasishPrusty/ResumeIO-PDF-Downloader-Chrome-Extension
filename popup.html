@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="popup.css" />
+    <title>ResumeExport — PDF Downloader</title>
+  </head>
+  <body>
+    <main class="card">
+      <header class="head">
+        <img class="logo" src="icons/icon48.png" alt="" width="28" height="28" />
+        <h1>ResumeExport — PDF Downloader</h1>
+      </header>
+
+      <button id="downloadBtn" class="btn" type="button">
+        <span class="btn-spinner" aria-hidden="true"></span>
+        <span class="btn-label">Download PDF</span>
+      </button>
+
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+
+      <p class="disclaimer">
+        Not affiliated with resume.io. Exports your own resume data only.
+        <a href="privacy_policy.html" target="_blank">Privacy Policy</a>
+      </p>
+    </main>
+
+    <!-- Load order: jsPDF → Tesseract.js → shared logic → UI. -->
+    <script src="vendor/jspdf.umd.min.js"></script>
+    <script src="vendor/pdf-lib.min.js"></script>
+    <script src="vendor/tesseract.min.js"></script>
+    <script src="utils.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
